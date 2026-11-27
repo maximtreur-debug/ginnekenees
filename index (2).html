@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Flappy Bird</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="backdrop"></div>
+
+  <main class="stage" id="stage">
+    <canvas id="game" aria-label="Flappy Bird spel"></canvas>
+
+    <button class="icon-btn" id="pauseBtn" title="Pauze (P)" aria-label="Pauze">⏸</button>
+    <button class="icon-btn second" id="muteBtn" title="Geluid aan/uit (M)" aria-label="Geluid aan/uit">🔊</button>
+
+    <!-- Startscherm -->
+    <section class="overlay" id="startScreen">
+      <h1 class="logo">Flappy<span>Bird</span></h1>
+      <p class="hint">Tik, klik of druk op <kbd>Spatie</kbd> om te vliegen</p>
+      <button class="btn" id="playBtn" type="button">Speel</button>
+      <ul class="tips">
+        <li><kbd>P</kbd> pauze</li>
+        <li><kbd>M</kbd> geluid</li>
+        <li>Elke 8 punten verandert het dagdeel</li>
+      </ul>
+      <p class="best">Beste score: <b id="startBest">0</b></p>
+    </section>
+
+    <!-- Game over -->
+    <section class="overlay hidden" id="overScreen">
+      <h2 class="over-title">Game Over</h2>
+      <div class="panel">
+        <div class="medal" id="medal"></div>
+        <div class="scores">
+          <div><span>Score</span><strong id="finalScore">0</strong></div>
+          <div><span>Beste</span><strong id="finalBest">0</strong></div>
+        </div>
+        <p class="new hidden" id="newBest">Nieuw record!</p>
+      </div>
+      <button class="btn" id="retryBtn" type="button">Opnieuw</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
